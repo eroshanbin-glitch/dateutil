@@ -282,9 +282,9 @@ class relativedelta(object):
         self.months = months
         if abs(self.months) > 11:
             s = _sign(self.months)
-            div, mod = divmod(self.months * s, 12)
-            self.months = mod * s
-            self.years = div * s
+            year_adjustment, remaining_months = divmod(self.months * s, 12)
+            self.months = remaining_months * s
+            self.years = year_adjustment * s
         else:
             self.years = 0
 
