@@ -228,7 +228,7 @@ class relativedelta(object):
 
         self._fix()
 
-    def _fix(self):
+    def _normalize_time(self):
         if abs(self.microseconds) > 999999:
             s = _sign(self.microseconds)
             div, mod = divmod(self.microseconds * s, 1000000)
@@ -249,6 +249,9 @@ class relativedelta(object):
             div, mod = divmod(self.hours * s, 24)
             self.hours = mod * s
             self.days += div * s
+
+    def _fix(self):
+        self._normalize_time()
         if abs(self.months) > 11:
             s = _sign(self.months)
             div, mod = divmod(self.months * s, 12)
