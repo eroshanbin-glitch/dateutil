@@ -254,9 +254,15 @@ class relativedelta(object):
             div, mod = divmod(self.months * s, 12)
             self.months = mod * s
             self.years += div * s
-        if (self.hours or self.minutes or self.seconds or self.microseconds
-                or self.hour is not None or self.minute is not None or
-                self.second is not None or self.microsecond is not None):
+        has_relative_time = (
+            self.hours or self.minutes or self.seconds or self.microseconds
+        )
+        has_absolute_time = (
+            self.hour is not None or self.minute is not None
+            or self.second is not None or self.microsecond is not None
+        )
+
+        if has_relative_time or has_absolute_time:
             self._has_time = 1
         else:
             self._has_time = 0
