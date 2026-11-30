@@ -157,3 +157,22 @@ All contributions after December 1, 2017 released under dual license - either `A
 
 .. _6B49 ACBA DCF6 BD1C A206 67AB CD54 FCE3 D964 BEFB:
    https://pgp.mit.edu/pks/lookup?op=vindex&search=0xCD54FCE3D964BEFB
+
+
+Development Setup and Testing
+=============================
+
+This project is written in Python and does not require a separate
+compilation step.
+
+To install the project and its test dependencies, run the following
+commands from the repository root::
+
+    python -m pip install -e .
+    python -m pip install -r requirements-dev.txt
+
+To execute the automated test suite::
+
+    python -m pytest -q
+
+The test suite should complete without unexpected failures.
